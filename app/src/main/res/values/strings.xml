@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">Blueprint</string>
+    <string name="auth_badge">AI HARDWARE DESIGN STUDIO</string>
+    <string name="auth_title">Prompt to Buildable Hardware</string>
+    <string name="auth_subtitle">Describe any electronic gadget, robot, or IoT device. Generate a verified Bill of Materials, pin-to-pin schematic, CAD enclosure specs, assembly guide, and starter firmware.</string>
+    <string name="hero_blueprint_desc">Exploded isometric hardware CAD blueprint illustration</string>
+    <string name="sign_in_google_cta">Sign in with Google</string>
+    <string name="signing_in_label">Connecting Studio...</string>
+    <string name="auth_footer_note">Your hardware blueprints sync securely to your cloud studio.</string>
+    <string name="toggle_theme_desc">Toggle dark or light blueprint mode</string>
+    <string name="sign_out_desc">Sign out</string>
+    <string name="composer_title">What are we building?</string>
+    <string name="composer_subtitle">Enter a hardware concept to synthesize BOM, wiring, CAD &amp; firmware.</string>
+    <string name="prompt_placeholder">e.g., A portable LoRa GPS tracker with an e-ink screen and USB-C charging...</string>
+    <string name="toggle_specs_desc">Expand hardware constraints</string>
+    <string name="generate_blueprint_cta">Generate Blueprint</string>
+    <string name="synthesizing_cta">Synthesizing...</string>
+    <string name="library_header">Your Blueprints (%1$d)</string>
+    <string name="star_blueprint_desc">Toggle favorite blueprint</string>
+    <string name="delete_blueprint_desc">Delete blueprint</string>
+    <string name="delete_blueprint_title">Delete Blueprint?</string>
+    <string name="delete_blueprint_confirm">Remove \"%1$s\" permanently from your hardware library?</string>
+    <string name="delete_action">Delete</string>
+    <string name="cancel_action">Cancel</string>
+    <string name="empty_blueprints_title">No Hardware Blueprints Yet</string>
+    <string name="empty_blueprints_subtitle">Describe an IoT device, robot, or gadget above to generate your first buildable hardware blueprint.</string>
+    <string name="empty_starred_title">No Starred Blueprints</string>
+    <string name="empty_starred_subtitle">Tap the star icon on any blueprint to pin it here for quick bench access.</string>
+    <string name="back_desc">Navigate back</string>
+    <string name="loading_blueprint">Loading Blueprint...</string>
+    <string name="refine_blueprint_desc">Refine blueprint with AI</string>
+    <string name="export_blueprint_desc">Export blueprint markdown</string>
+    <string name="ask_advisor_cta">Ask Advisor</string>
+    <string name="source_part_desc">Search distributor for %1$s</string>
+    <string name="send_question_desc">Send question to Blueprint Advisor</string>
+</resources>

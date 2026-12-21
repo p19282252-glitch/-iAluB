@@ -1,0 +1,6 @@
+{
+  "name": "Blueprint",
+  "description": "AI-powered prompt-to-hardware design studio generating Bills of Materials, pin-to-pin wiring schematics, mechanical CAD specs, assembly guides, and starter firmware.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

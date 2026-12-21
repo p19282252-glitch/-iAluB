@@ -1,0 +1,98 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net: Default deny all reads and writes
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    match /users/{userId}/blueprints/{blueprintId} {
+      function isValidId(id) {
+        return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+      }
+
+      function isValidHardwareBlueprint(data) {
+        return data.userId is string &&
+               data.userId == request.auth.uid &&
+               data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+               data.prompt is string && data.prompt.size() >= 1 && data.prompt.size() <= 1500 &&
+               data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 3000 &&
+               data.difficulty in ['BEGINNER', 'INTERMEDIATE', 'ADVANCED'] &&
+               data.estimatedTimeHours is number && data.estimatedTimeHours >= 0 && data.estimatedTimeHours <= 10000 &&
+               data.mcuName is string && data.mcuName.size() >= 1 && data.mcuName.size() <= 120 &&
+               data.powerSource is string && data.powerSource.size() >= 1 && data.powerSource.size() <= 120 &&
+               data.electronicsCostUsd is number && data.electronicsCostUsd >= 0 && data.electronicsCostUsd <= 100000 &&
+               data.mechanicalCostUsd is number && data.mechanicalCostUsd >= 0 && data.mechanicalCostUsd <= 100000 &&
+               data.enclosureSummary is string && data.enclosureSummary.size() <= 2000 &&
+               data.enclosureWidthMm is number && data.enclosureWidthMm >= 0 && data.enclosureWidthMm <= 5000 &&
+               data.enclosureDepthMm is number && data.enclosureDepthMm >= 0 && data.enclosureDepthMm <= 5000 &&
+               data.enclosureHeightMm is number && data.enclosureHeightMm >= 0 && data.enclosureHeightMm <= 5000 &&
+               data.enclosureMaterial is string && data.enclosureMaterial.size() <= 150 &&
+               data.firmwareLanguage is string && data.firmwareLanguage.size() <= 80 &&
+               data.firmwareCode is string && data.firmwareCode.size() <= 30000 &&
+               data.bomItems is list && data.bomItems.size() <= 40 && (data.bomItems.size() == 0 || data.bomItems[0] is map) &&
+               data.wiringNodes is list && data.wiringNodes.size() <= 25 && (data.wiringNodes.size() == 0 || data.wiringNodes[0] is map) &&
+               data.wiringConnections is list && data.wiringConnections.size() <= 60 && (data.wiringConnections.size() == 0 || data.wiringConnections[0] is map) &&
+               data.assemblySteps is list && data.assemblySteps.size() <= 30 && (data.assemblySteps.size() == 0 || data.assemblySteps[0] is map) &&
+               data.designNotes is list && data.designNotes.size() <= 20 && (data.designNotes.size() == 0 || data.designNotes[0] is string) &&
+               data.starred is bool;
+      }
+
+      allow list: if request.auth != null && request.auth.uid == userId;
+      allow get, delete: if request.auth != null && request.auth.uid == userId && isValidId(blueprintId);
+
+      allow create: if request.auth != null &&
+                       request.auth.uid == userId &&
+                       isValidId(blueprintId) &&
+                       request.resource.data.keys().hasAll([
+                         'userId', 'title', 'prompt', 'summary', 'difficulty',
+                         'estimatedTimeHours', 'mcuName', 'powerSource',
+                         'electronicsCostUsd', 'mechanicalCostUsd', 'enclosureSummary',
+                         'enclosureWidthMm', 'enclosureDepthMm', 'enclosureHeightMm',
+                         'enclosureMaterial', 'firmwareLanguage', 'firmwareCode',
+                         'bomItems', 'wiringNodes', 'wiringConnections',
+                         'assemblySteps', 'designNotes', 'starred',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       request.resource.data.keys().hasOnly([
+                         'userId', 'title', 'prompt', 'summary', 'difficulty',
+                         'estimatedTimeHours', 'mcuName', 'powerSource',
+                         'electronicsCostUsd', 'mechanicalCostUsd', 'enclosureSummary',
+                         'enclosureWidthMm', 'enclosureDepthMm', 'enclosureHeightMm',
+                         'enclosureMaterial', 'firmwareLanguage', 'firmwareCode',
+                         'bomItems', 'wiringNodes', 'wiringConnections',
+                         'assemblySteps', 'designNotes', 'starred',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       request.resource.data.createdAt is timestamp &&
+                       request.resource.data.createdAt <= request.time &&
+                       request.resource.data.updatedAt is timestamp &&
+                       request.resource.data.updatedAt <= request.time &&
+                       isValidHardwareBlueprint(request.resource.data);
+
+      allow update: if request.auth != null &&
+                       request.auth.uid == userId &&
+                       isValidId(blueprintId) &&
+                       isValidHardwareBlueprint(request.resource.data) &&
+                       request.resource.data.userId == resource.data.userId &&
+                       request.resource.data.createdAt == resource.data.createdAt &&
+                       request.resource.data.updatedAt is timestamp &&
+                       request.resource.data.updatedAt <= request.time &&
+                       (
+                         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['bomItems', 'updatedAt']) ||
+                         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['assemblySteps', 'updatedAt']) ||
+                         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['starred', 'updatedAt']) ||
+                         request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                           'title', 'prompt', 'summary', 'difficulty',
+                           'estimatedTimeHours', 'mcuName', 'powerSource',
+                           'electronicsCostUsd', 'mechanicalCostUsd', 'enclosureSummary',
+                           'enclosureWidthMm', 'enclosureDepthMm', 'enclosureHeightMm',
+                           'enclosureMaterial', 'firmwareLanguage', 'firmwareCode',
+                           'bomItems', 'wiringNodes', 'wiringConnections',
+                           'assemblySteps', 'designNotes', 'updatedAt'
+                         ])
+                       );
+    }
+  }
+}

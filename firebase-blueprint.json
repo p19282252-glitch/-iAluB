@@ -1,0 +1,149 @@
+{
+  "entities": {
+    "HardwareBlueprint": {
+      "title": "HardwareBlueprint",
+      "description": "An AI-generated or user-refined hardware project blueprint containing architecture, BOM, wiring schematic, mechanical CAD dimensions, assembly steps, and starter firmware.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID"
+        },
+        "title": {
+          "type": "string",
+          "description": "Project title"
+        },
+        "prompt": {
+          "type": "string",
+          "description": "User prompt and hardware constraints"
+        },
+        "summary": {
+          "type": "string",
+          "description": "Architectural overview and system summary"
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["BEGINNER", "INTERMEDIATE", "ADVANCED"],
+          "description": "Build complexity level"
+        },
+        "estimatedTimeHours": {
+          "type": "number",
+          "description": "Estimated build duration in hours"
+        },
+        "mcuName": {
+          "type": "string",
+          "description": "Primary microcontroller or compute board"
+        },
+        "powerSource": {
+          "type": "string",
+          "description": "Power delivery architecture"
+        },
+        "electronicsCostUsd": {
+          "type": "number",
+          "description": "Estimated electronics BOM cost in USD"
+        },
+        "mechanicalCostUsd": {
+          "type": "number",
+          "description": "Estimated mechanical and enclosure cost in USD"
+        },
+        "enclosureSummary": {
+          "type": "string",
+          "description": "Mechanical enclosure design description"
+        },
+        "enclosureWidthMm": {
+          "type": "number",
+          "description": "Enclosure X width in millimeters"
+        },
+        "enclosureDepthMm": {
+          "type": "number",
+          "description": "Enclosure Y depth in millimeters"
+        },
+        "enclosureHeightMm": {
+          "type": "number",
+          "description": "Enclosure Z height in millimeters"
+        },
+        "enclosureMaterial": {
+          "type": "string",
+          "description": "Recommended fabrication material and print settings"
+        },
+        "firmwareLanguage": {
+          "type": "string",
+          "description": "Starter firmware language or framework"
+        },
+        "firmwareCode": {
+          "type": "string",
+          "description": "Starter firmware source code"
+        },
+        "bomItems": {
+          "type": "array",
+          "description": "Bounded list of Bill of Materials parts"
+        },
+        "wiringNodes": {
+          "type": "array",
+          "description": "Bounded list of schematic nodes"
+        },
+        "wiringConnections": {
+          "type": "array",
+          "description": "Bounded list of pin-to-pin wiring edges"
+        },
+        "assemblySteps": {
+          "type": "array",
+          "description": "Bounded list of step-by-step assembly instructions"
+        },
+        "designNotes": {
+          "type": "array",
+          "description": "Bounded list of engineering and safety notes"
+        },
+        "starred": {
+          "type": "boolean",
+          "description": "Whether the blueprint is pinned/starred by the user"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp submitted via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp submitted via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "prompt",
+        "summary",
+        "difficulty",
+        "estimatedTimeHours",
+        "mcuName",
+        "powerSource",
+        "electronicsCostUsd",
+        "mechanicalCostUsd",
+        "enclosureSummary",
+        "enclosureWidthMm",
+        "enclosureDepthMm",
+        "enclosureHeightMm",
+        "enclosureMaterial",
+        "firmwareLanguage",
+        "firmwareCode",
+        "bomItems",
+        "wiringNodes",
+        "wiringConnections",
+        "assemblySteps",
+        "designNotes",
+        "starred",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/blueprints/{blueprintId}": {
+      "schema": {
+        "$ref": "#/entities/HardwareBlueprint"
+      },
+      "description": "User-owned hardware blueprints stored in a user-scoped subcollection."
+    }
+  }
+}
